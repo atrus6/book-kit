@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BookStyleProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/book_kit/style/book_style_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trim_size_preset = 1
+page_count = 120
+paper_thickness_mm = 0.1
+binding_type = 0
+board_thickness_mm = 2.0
+base_color = Color(0.36, 0.22, 0.13, 1)
+accent_color = Color(0.62, 0.47, 0.24, 1)
+page_grid_cols = 8
+page_grid_rows = 6
+page_color = Color(0.96, 0.94, 0.88, 1)
+page_edge_color = Color(0.9, 0.86, 0.74, 1)
+title_text = "Book Kit Demo"

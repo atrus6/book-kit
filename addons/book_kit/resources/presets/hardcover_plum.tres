@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BookStyleProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/book_kit/style/book_style_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trim_size_preset = 1
+cover_overhang_mm = 3.5
+page_count = 160
+paper_thickness_mm = 0.1
+binding_type = 1
+board_thickness_mm = 2.4
+cover_material = 1
+base_color = Color(0.253, 0.102, 0.253, 1)
+accent_color = Color(0.86, 0.81, 0.67, 1)
+roughness_base = 0.84
+cover_bevel_mm = 1.4
+spine_bulge_mm = 3.5
+show_spine_label = true
+spine_label_width_mm = 20.0
+spine_label_height_mm = 10.0
+spine_label_color = Color(0.70, 0.61, 0.44, 1)
+spine_label_text_color = Color(0.04, 0.03, 0.02, 1)
+page_grid_cols = 8
+page_grid_rows = 6
+page_color = Color(0.88, 0.82, 0.71, 1)
+page_edge_color = Color(0.77, 0.67, 0.48, 1)

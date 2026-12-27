@@ -1,0 +1,14 @@
+[remap]
+
+importer="book_kit.epub"
+type="Resource"
+uid="uid://biwuupgo70c7s"
+path="res://.godot/imported/sample_book.epub-4667be8e438c81da9bed5a1ab6a2d65d.res"
+
+[deps]
+
+source_file="res://demo/sample_book.epub"
+dest_files=["res://.godot/imported/sample_book.epub-4667be8e438c81da9bed5a1ab6a2d65d.res"]
+
+[params]
+

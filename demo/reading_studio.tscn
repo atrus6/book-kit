@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://demo/reading_studio.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/book_kit/core/book_instance.tscn" id="2"]
+[ext_resource type="Resource" path="res://addons/book_kit/resources/presets/hardcover_olive.tres" id="3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat1"]
+sky_top_color = Color(0.24, 0.29, 0.36, 1)
+sky_horizon_color = Color(0.72, 0.64, 0.58, 1)
+ground_bottom_color = Color(0.16, 0.14, 0.13, 1)
+ground_horizon_color = Color(0.45, 0.38, 0.34, 1)
+
+[sub_resource type="Sky" id="Sky1"]
+sky_material = SubResource("SkyMat1")
+
+[sub_resource type="Environment" id="Env1"]
+background_mode = 2
+sky = SubResource("Sky1")
+ambient_light_source = 3
+ambient_light_color = Color(1, 0.88, 0.76, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="TableMat1"]
+albedo_color = Color(0.28, 0.18, 0.13, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="TableTopMesh1"]
+size = Vector3(1.15, 0.055, 0.72)
+material = SubResource("TableMat1")
+
+[sub_resource type="StandardMaterial3D" id="LegMat1"]
+albedo_color = Color(0.19, 0.12, 0.09, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="LegMesh1"]
+size = Vector3(0.055, 0.72, 0.055)
+material = SubResource("LegMat1")
+
+[node name="BookStudio" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env1")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+light_color = Color(1, 0.91, 0.80, 1)
+light_energy = 1.8
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-26, 142, 0)
+light_color = Color(0.70, 0.80, 1, 1)
+light_energy = 0.55
+
+[node name="RimLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-18, 55, 0)
+light_color = Color(1, 0.72, 0.52, 1)
+light_energy = 0.65
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0.36, 0.30, 0.48)
+fov = 38.0
+current = true
+
+[node name="TableTop" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, -0.0275, 0.0)
+mesh = SubResource("TableTopMesh1")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.49, -0.42, 0.28)
+mesh = SubResource("LegMesh1")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+position = Vector3(0.49, -0.42, 0.28)
+mesh = SubResource("LegMesh1")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.49, -0.42, -0.28)
+mesh = SubResource("LegMesh1")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+position = Vector3(0.49, -0.42, -0.28)
+mesh = SubResource("LegMesh1")
+
+[node name="Book" parent="." instance=ExtResource("2")]
+position = Vector3(-0.07, 0.0, 0.0)
+freeze = true
+style_profile = ExtResource("3")
+epub_path = "res://alice-in-wonderland.epub"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 760.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18

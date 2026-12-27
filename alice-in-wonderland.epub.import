@@ -1,0 +1,14 @@
+[remap]
+
+importer="book_kit.epub"
+type="Resource"
+uid="uid://bb6bovd1yyyji"
+path="res://.godot/imported/alice-in-wonderland.epub-84908b18aff523460eed99fdb1c23b1f.res"
+
+[deps]
+
+source_file="res://alice-in-wonderland.epub"
+dest_files=["res://.godot/imported/alice-in-wonderland.epub-84908b18aff523460eed99fdb1c23b1f.res"]
+
+[params]
+
